@@ -27,6 +27,7 @@ import descriptionTriggers from './description-triggers.js';
 import bodyNotEmpty from './body-not-empty.js';
 import noPlaceholderText from './no-placeholder-text.js';
 import allowedToolsValid from './allowed-tools-valid.js';
+import frontmatterKnownKeys from './frontmatter-known-keys.js';
 import fileSize from './file-size.js';
 
 export const rules = [
@@ -40,6 +41,7 @@ export const rules = [
   bodyNotEmpty,
   noPlaceholderText,
   allowedToolsValid,
+  frontmatterKnownKeys,
   fileSize,
 ];
 

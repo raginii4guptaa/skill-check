@@ -73,6 +73,7 @@ Exit codes: `0` clean · `1` errors found · `2` bad usage.
 | `body-not-empty` | warn | Body is empty or too thin to change behaviour |
 | `no-placeholder-text` | warn | `TODO`, `FIXME`, unfilled `<PLACEHOLDER>` in prose |
 | `allowed-tools-valid` | warn | Misspelled tool name that would be silently dropped |
+| `frontmatter-known-keys` | warn | Misspelled frontmatter key close to a known one, silently ignored |
 | `file-size` | warn | Large `SKILL.md` — a direct context cost on every invocation |
 
 Run `skill-check --list-rules` for the current list.

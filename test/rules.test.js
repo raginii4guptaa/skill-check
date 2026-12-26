@@ -92,3 +92,22 @@ test('findings are sorted by line', () => {
   const lines = result.findings.map((f) => f.line);
   assert.deepEqual(lines, [...lines].sort((a, b) => a - b));
 });
+
+test('flags misspelled frontmatter keys close to known ones', () => {
+  const fm = 'name: my-skill\ndescriptions: Use when the user asks for the thing clearly.\nalowed-tools: [Read]';
+  const result = lint(fm);
+  const findings = result.findings.filter((f) => f.rule === 'frontmatter-known-keys');
+  assert.equal(findings.length, 2, JSON.stringify(findings, null, 2));
+  assert.ok(findings.some((f) => f.hint.includes('"description"')));
+  assert.ok(findings.some((f) => f.hint.includes('"allowed-tools"')));
+});
+
+test('accepts valid frontmatter keys', () => {
+  const fm = `${GOOD}\nallowed-tools: [Read]\nlicense: MIT`;
+  assert.ok(!has(lint(fm), 'frontmatter-known-keys'));
+});
+
+test('ignores distant custom frontmatter keys', () => {
+  const fm = `${GOOD}\ncustom-owner-team: platform`;
+  assert.ok(!has(lint(fm), 'frontmatter-known-keys'));
+});
